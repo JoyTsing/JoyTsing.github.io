@@ -1,1 +1,0 @@
-self.onmessage=({data:e})=>{if(e!==`visit`||self.location.origin!==`https://joytsing.cn`)return;self.onmessage=null;let t=`BusuanziCallback_`+crypto.getRandomValues(/* @__PURE__ */ new Uint32Array(1))[0];self[t]=e=>self.postMessage({site_pv:e?.site_pv,site_uv:e?.site_uv});try{importScripts(`https://busuanzi.ibruce.info/busuanzi?jsonpCallback=`+t)}finally{self.close()}};
