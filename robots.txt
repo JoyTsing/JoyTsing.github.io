@@ -8,5 +8,6 @@ Disallow: /contact/
 Disallow: /friends/
 Disallow: /page/
 Disallow: /search/
+Disallow: /go.html
 
 Sitemap: https://joytsing.cn/sitemap.xml

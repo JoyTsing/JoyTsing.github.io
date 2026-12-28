@@ -1,0 +1,1 @@
+var e=/^\/posts\/[1-9][0-9]*\/$/;function t(e,t){try{return new URL(e,t)}catch{return null}}export{e as n,t};
