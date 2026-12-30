@@ -6,6 +6,19 @@ const events = { signal: controller.signal };
 const mobile = matchMedia('(max-width: 1023.98px)');
 let cleanup = () => {};
 let activeSlot;
+let failedImports = 0;
+function collapsed() {
+  try { return localStorage.getItem('dragon-girl-widget:collapsed') === 'true'; }
+  catch { return false; }
+}
+
+async function engine() {
+  // Failed module fetches are cached by URL. Retry only after explicit input.
+  const url = new URL('./dragon-girl.esm.js', import.meta.url);
+  if (failedImports) url.searchParams.set('retry', String(failedImports));
+  try { return (await import(url.href)).default; }
+  catch (error) { failedImports++; throw error; }
+}
 
 function unmount() {
   cleanup();
@@ -31,7 +44,7 @@ function mount() {
   let alive = true, instance, busy = false;
   const observer = new ResizeObserver(() => {
     if (instance) resize();
-    else if (!mobile.matches && slot.clientWidth >= 150) void show(false);
+    else if (!mobile.matches && slot.clientWidth >= 150 && !collapsed()) void show(false);
   });
   function resize() {
     if (!instance) return;
@@ -42,9 +55,10 @@ function mount() {
   async function show(explicit) {
     if (!alive || busy || instance) return;
     busy = true;
+    button.disabled = true;
     try {
-      const api = (await import('./dragon-girl.esm.js')).default;
-      if (!alive || !slot.isConnected || api.getInstance() || (!explicit && mobile.matches)) return;
+      const api = await engine();
+      if (!alive || !slot.isConnected || api.getInstance() || (!explicit && (mobile.matches || collapsed()))) return;
       const w = instance = api.init({
         skin: 'twin-stars',
         assetBaseUrl: new URL('./', import.meta.url).href,
@@ -91,10 +105,10 @@ function mount() {
       slot.append(w.host);
       button.hidden = true;
       resize();
-      if (explicit) w.setCollapsed(false);
       await w.readyPromise;
       if (!alive) return;
       if (!w.stage.ready) throw new Error('portrait unavailable');
+      if (explicit && w.isCollapsed()) w.setCollapsed(false);
       observer.observe(slot);
     } catch {
       if (alive) {
@@ -104,7 +118,7 @@ function mount() {
         button.hidden = false;
         button.textContent = '重新加载 Nova';
       }
-    } finally { busy = false; }
+    } finally { busy = false; button.disabled = false; }
   }
   button.onclick = () => void show(true);
   observer.observe(slot);
