@@ -1,12 +1,16 @@
 <!DOCTYPE html><html data-astro-transition-scope="astro-o6eghpmi-1" lang="zh-CN"><head><meta charset="utf-8"><link rel="icon" href="/favicon.ico"><meta name="description" content="源码阅读 · 山海 · 浩瀚而悲伤"><meta name="viewport" content="width=device-width, initial-scale=1"><script>
-      function applyTheme() {
-        try {
-          const chosen = new URLSearchParams(location.search).get('theme') || localStorage.getItem('joytsing:theme');
-          document.documentElement.classList.toggle('dark', chosen === 'dark' || (chosen !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches));
-        } catch {}
+      function applyTheme(root, search) {
+        let chosen = new URLSearchParams(search).get('theme');
+        if (!chosen) {
+          try { chosen = localStorage.getItem('joytsing:theme'); } catch {}
+        }
+        root.classList.toggle('dark', chosen === 'dark' || (chosen !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches));
       }
-      applyTheme();
-      document.addEventListener('astro:after-swap', applyTheme);
+      applyTheme(document.documentElement, location.search);
+      // Astro replaces root attributes before restoring scroll, which can resolve sidebar styles.
+      document.addEventListener('astro:before-swap', event => {
+        applyTheme(event.newDocument.documentElement, event.to.search);
+      });
     </script><meta name="astro-view-transitions-enabled" content="true"><meta name="astro-view-transitions-fallback" content="swap"><script type="module" src="/_astro/ClientRouter.astro_astro_type_script_index_0_lang.DXrMB3vk.js"></script><title>源码阅读 · 山海</title><link rel="alternate" type="application/atom+xml" title="山海" href="/atom.xml"><link rel="canonical" href="https://joytsing.cn/tags/%E6%BA%90%E7%A0%81%E9%98%85%E8%AF%BB/"><meta property="og:site_name" content="山海"><meta property="og:locale" content="zh_CN"><meta property="og:type" content="website"><meta property="og:url" content="https://joytsing.cn/tags/%E6%BA%90%E7%A0%81%E9%98%85%E8%AF%BB/"><meta property="og:title" content="源码阅读"><meta property="og:description" content="源码阅读 · 山海 · 浩瀚而悲伤"><meta property="og:image" content="https://joytsing.cn/medias/banner/0.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="源码阅读"><meta name="twitter:description" content="源码阅读 · 山海 · 浩瀚而悲伤"><meta name="twitter:image" content="https://joytsing.cn/medias/banner/0.jpg"><link rel="stylesheet" href="/_astro/HomeRightRail.BrW09Pa8.css"><link rel="stylesheet" href="/_astro/Site.Ct5XRQ7j.css"><style>[data-astro-transition-scope="astro-o6eghpmi-1"] { view-transition-name: astro-o6eghpmi-1; }@layer astro { ::view-transition-old(astro-o6eghpmi-1) { animation: none; opacity: 0; mix-blend-mode: normal; }::view-transition-new(astro-o6eghpmi-1) { animation: none; mix-blend-mode: normal; }::view-transition-group(astro-o6eghpmi-1) { animation: none } }[data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-o6eghpmi-1"],
 			[data-astro-transition-fallback="old"][data-astro-transition-scope="astro-o6eghpmi-1"] { animation: none; mix-blend-mode: normal; }[data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-o6eghpmi-1"],
 			[data-astro-transition-fallback="new"][data-astro-transition-scope="astro-o6eghpmi-1"] { animation: none; mix-blend-mode: normal; }</style><style>[data-astro-transition-scope="astro-axbebgma-2"] { view-transition-name: astro-axbebgma-2; }@layer astro { ::view-transition-old(astro-axbebgma-2) { animation: none; opacity: 0; mix-blend-mode: normal; }::view-transition-new(astro-axbebgma-2) { animation: none; mix-blend-mode: normal; }::view-transition-group(astro-axbebgma-2) { animation: none } }[data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-axbebgma-2"],
