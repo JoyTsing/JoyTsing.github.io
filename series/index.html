@@ -18,26 +18,38 @@
       if (location.origin === "https://joytsing.cn" && !window.__baiduAnalyticsLoaded) {
         window.__baiduAnalyticsLoaded = true;
         var hmMounted = false;
+        var initialTracked = false;
         _hmt.push(["_setAutoPageview", false]);
-        document.addEventListener("astro:page-load", function() {
+        function trackBaiduPage() {
           var url = /^\/go(?:\.html)?\/?$/i.test(location.pathname) || document.getElementById("go-result")
             ? "/go.html"
             : location.pathname + location.search;
           _hmt.push(["_trackPageview", url]);
-          if (!hmMounted) {
-            hmMounted = true;
-            setTimeout(function() {
-              var hm = document.createElement("script");
-              hm.async = true;
-              hm.fetchPriority = "low";
-              hm.referrerPolicy = "strict-origin-when-cross-origin";
-              hm.dataset.astroExec = "";
-              hm.src = "https://hm.baidu.com/hm.js?3a39d92b69933ae56c7eb41ffb9aa2e0";
-              var s = document.getElementsByTagName("script")[0];
-              s.parentNode.insertBefore(hm, s);
-            }, 0);
-          }
+        }
+        function mountBaidu() {
+          if (hmMounted) return;
+          hmMounted = true;
+          setTimeout(function() {
+            if (!initialTracked) {
+              initialTracked = true;
+              trackBaiduPage();
+            }
+            var hm = document.createElement("script");
+            hm.src = "https://hm.baidu.com/hm.js?b64253d2aaa826d26743afe2dc29462c";
+            hm.async = true;
+            hm.fetchPriority = "low";
+            hm.referrerPolicy = "strict-origin-when-cross-origin";
+            hm.dataset.astroExec = "";
+            var s = document.getElementsByTagName("script")[0];
+            s.parentNode.insertBefore(hm, s);
+          }, 0);
+        }
+        document.addEventListener("astro:page-load", function() {
+          initialTracked = true;
+          trackBaiduPage();
+          mountBaidu();
         });
+        window.addEventListener("load", mountBaidu, { once: true });
       }
     </script><link rel="stylesheet" href="/_astro/Site.CweGVNuh.css"><style>.series-list[data-astro-cid-patfotal] a[data-astro-cid-patfotal]{padding-block:var(--space-5)}.title[data-astro-cid-patfotal]{font-size:var(--text-lg);font-weight:600}.description[data-astro-cid-patfotal],.read[data-astro-cid-patfotal]{font-size:var(--text-sm);grid-column:2/-1}.description[data-astro-cid-patfotal]{color:var(--color-fg-muted)}.read[data-astro-cid-patfotal]{color:var(--color-accent)}
 </style><style>[data-astro-transition-scope="astro-o6eghpmi-1"] { view-transition-name: astro-o6eghpmi-1; }@layer astro { ::view-transition-old(astro-o6eghpmi-1) { animation: none; opacity: 0; mix-blend-mode: normal; }::view-transition-new(astro-o6eghpmi-1) { animation: none; mix-blend-mode: normal; }::view-transition-group(astro-o6eghpmi-1) { animation: none } }[data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-o6eghpmi-1"],
