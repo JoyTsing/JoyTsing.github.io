@@ -41,14 +41,21 @@ function mount() {
   button.textContent = '✦ 展开 Nova';
   button.style.cssText = 'color:inherit;background:transparent;border:1px solid #9283ce80;border-radius:2em;padding:6px 14px;cursor:pointer';
   slot.append(button);
-  let alive = true, instance, busy = false;
+  let alive = true, instance, busy = false, rafId = 0;
   const observer = new ResizeObserver(() => {
-    if (instance) resize();
-    else if (!mobile.matches && slot.clientWidth >= 150 && !collapsed()) void show(false);
+    if (instance) {
+      if (!rafId) {
+        rafId = requestAnimationFrame(() => {
+          rafId = 0;
+          if (alive) resize();
+        });
+      }
+    } else if (!mobile.matches && slot.clientWidth >= 150 && !collapsed()) void show(false);
   });
-  function resize() {
+  function resize(force = false) {
     if (!instance) return;
     const width = Math.min(mobile.matches ? 150 : 220, Math.max(1, slot.clientWidth));
+    if (!force && instance.options.width === width) return;
     instance.options.width = width;
     instance.stage.setSize(width);
   }
@@ -99,12 +106,16 @@ function mount() {
         @media (prefers-reduced-motion: reduce) {
           .dg-btn, .dg-exp-btn, .dg-pill, .dg-bubble, .dg-toolbar { transition:none; }
         }
-        .dg-portrait-slot { pointer-events:none; }
+        .dg-portrait-slot {
+          pointer-events:none;
+          -webkit-mask-image:linear-gradient(to bottom, #000 84%, transparent 100%);
+          mask-image:linear-gradient(to bottom, #000 84%, transparent 100%);
+        }
       `;
       w.shadow.append(style);
       slot.append(w.host);
       button.hidden = true;
-      resize();
+      resize(true);
       await w.readyPromise;
       if (!alive) return;
       if (!w.stage.ready) throw new Error('portrait unavailable');
@@ -112,6 +123,7 @@ function mount() {
       observer.observe(slot);
     } catch {
       if (alive) {
+        if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
         observer.disconnect();
         instance?.destroy();
         instance = undefined;
@@ -124,6 +136,7 @@ function mount() {
   observer.observe(slot);
   cleanup = () => {
     alive = false;
+    if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
     observer.disconnect();
     button.remove();
     instance?.destroy();
